@@ -46,7 +46,7 @@
                 <select id="role" name="role" class="form-select @error('role') is-invalid @enderror" required>
                     <option value="" disabled @selected(! old('role', $user->role ?? ''))>-- Pilih role --</option>
                     @foreach ($roles as $role)
-                        <option value="{{ $role }}" @selected(old('role', $user->role ?? '') === $role)>{{ $role }}</option>
+                        <option value="{{ $role }}" @selected(old('role', $user->role ?? '') === $role)>{{ ucfirst($role) }}</option>
                     @endforeach
                 </select>
                 @error('role')

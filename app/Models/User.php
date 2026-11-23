@@ -19,9 +19,11 @@ class User extends Authenticatable
 
     /** Daftar role yang dikenal aplikasi (dipakai form User & middleware CheckRole). */
     public const ROLE_SUPER_ADMIN = 'Super Admin';
+    public const ROLE_PELANGGAN   = 'Pelanggan';
     public const ROLE_MITRA       = 'mitra';
 
-    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_MITRA];
+    // Urutan sesuai dropdown di modul: Super Admin, Pelanggan, Mitra
+    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_PELANGGAN, self::ROLE_MITRA];
 
     /**
      * Get the attributes that should be cast.

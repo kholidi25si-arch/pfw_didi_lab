@@ -1,14 +1,8 @@
-Cara pakai (menyamakan project didi dengan pfw_dodi_lab):
-1. Ekstrak zip ini, lalu salin SEMUA isinya ke folder project didi (timpa jika diminta).
-   Nama file sudah memakai huruf besar yang benar (HomeController.php, Pelanggan.php),
-   jadi tidak perlu rename.
-2. HAPUS file lama yang tidak ada di pfw_dodi_lab:
-   database/migrations/2026_10_12_062641_create_pelanggan_table.php   (migrasi pelanggan dobel)
-   resources/views/halaman-mahasiswa.blade.php                          (opsional, sudah tidak dipakai)
-3. File .env TIDAK ditimpa (DB_DATABASE=didi dan APP_KEY tetap milik didi).
-4. Jalankan:
-   php artisan migrate
-   php artisan db:seed --class=CreateFirstUser
-   php artisan optimize:clear
-5. Login: gatot@pcr.ac.id / gatotkaca (Super Admin)
-          mitra@pcr.ac.id / mitra12345 (mitra)
+Penyesuaian persis sesuai screenshot modul Pertemuan 11 (Middleware dan Role):
+1. Salin SEMUA isi zip ini ke folder project didi (timpa jika diminta).
+2. Migration role sekarang persis modul (tanpa default). Jika kolom role sudah terlanjur dibuat
+   dengan versi lama dan ingin sama persis, jalankan:
+     php artisan migrate:rollback --step=1   (hanya jika migration role adalah migrasi terakhir)
+     php artisan migrate
+   Jika tidak, biarkan saja; aplikasi tetap berjalan.
+3. Jalankan: php artisan db:seed --class=CreateFirstUser   lalu   php artisan optimize:clear
