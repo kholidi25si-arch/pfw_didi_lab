@@ -22,7 +22,9 @@ class CreatePelangganDummy extends Seeder
                 'birthday'   => $faker->date('Y-m-d', '2005-12-31'),
                 'gender'     => $faker->randomElement(['Male', 'Female', 'Other']),
                 'email'      => $faker->unique()->safeEmail,
-                'phone'      => $faker->phoneNumber,
+                // kolom phone di database maksimal 20 karakter (VARCHAR(20)),
+                // sedangkan phoneNumber Faker kadang lebih panjang (ada extension)
+                'phone'      => substr($faker->phoneNumber, 0, 20),
             ]);
         }
     }

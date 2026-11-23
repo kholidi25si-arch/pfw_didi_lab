@@ -1,4 +1,4 @@
- body {
+body {
             font-family: 'Arial', sans-serif;
         }
 
@@ -38,12 +38,11 @@
             font-size: 0.9rem;
             color: #6c757d;
         }
-
         @font-face {
-    font-family: 'PlusJakartaSans';
-    src: url('assets/fonts/PlusJakartaSans.ttf');
-}
+        font-family: 'jakarta';
+        src: url('assets/fonts/jakarta.ttf');
+        }
 
-.font-custom{
-    font-family: 'PlusJakartaSans';
-}
+        .font-custom{
+        font-family: 'jakarta';
+        }

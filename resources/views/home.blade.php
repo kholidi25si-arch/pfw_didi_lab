@@ -8,7 +8,7 @@
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
-     <link rel="stylesheet" href="{{ asset('assets/css/custom-style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-style.css') }}">
 </head>
 
 <body>
@@ -40,11 +40,11 @@
 
     <!-- Hero Section -->
     <section class="hero-section">
-        <img src="{{ asset('assets/images/LogoPCR.png') }}" alt="logo">
         <div class="container">
+            <img src="{{ asset('assets/images/pcr.jpg') }}" alt="Logo">
             <h1 class="display-6 mb-2">Welcome Aboard!</h1>
             <p>{{ $username }}</p>
-            <p>{{$last_login }}</p>
+            <p>{{ $last_login }}</p>
             <p class="lead mb-0">A simple and elegant app using Bootstrap 5 and Laravel Blade.</p>
         </div>
     </section>
@@ -115,14 +115,13 @@
             </div>
 
             <div class="col-md-6">
-
-            <div class="card">
+                <div class="card">
     <div class="card-body">
         <h5 class="card-title">Form Pertanyaan</h5>
 
         <form action="{{ route('question.store') }}" method="POST">
-            	@csrf
-        <div class="mb-3">
+            @csrf
+            <div class="mb-3">
                 <label for="nama" class="form-label">Nama</label>
                 <input type="text" class="form-control" name="nama">
             </div>
@@ -138,7 +137,6 @@
         </form>
     </div>
 </div>
-
                 {{-- Alerts --}}
                 <div class="card ">
                     <div class="card-body">
@@ -219,3 +217,4 @@
 </body>
 
 </html>
+

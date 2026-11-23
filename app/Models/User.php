@@ -10,12 +10,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /** Daftar role yang dikenal aplikasi (dipakai form User & middleware CheckRole). */
+    public const ROLE_SUPER_ADMIN = 'Super Admin';
+    public const ROLE_MITRA       = 'mitra';
+
+    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_MITRA];
 
     /**
      * Get the attributes that should be cast.

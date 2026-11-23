@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pelanggan extends Model
 {
-    protected $table   = 'pelanggan';
-    protected $primaryKey ='pelanggan_id';
-    protected $fillable = [
+    protected $table      = 'pelanggan';
+    protected $primaryKey = 'pelanggan_id';
+    protected $fillable   = [
         'first_name',
         'last_name',
         'birthday',
@@ -18,6 +18,10 @@ class Pelanggan extends Model
         'phone',
     ];
 
+    /**
+     * Filter data berdasarkan kolom yang dikirim lewat request.
+     * Nama kolom di $filterableColumns harus sama dengan atribut name pada form filter.
+     */
     public function scopeFilter(Builder $query, $request, array $filterableColumns): Builder
     {
         foreach ($filterableColumns as $column) {
@@ -29,6 +33,9 @@ class Pelanggan extends Model
         return $query;
     }
 
+    /**
+     * Cari data dengan LIKE pada kolom-kolom di $columns.
+     */
     public function scopeSearch(Builder $query, $request, array $columns): Builder
     {
         if ($request->filled('search')) {

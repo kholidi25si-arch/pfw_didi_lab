@@ -25,7 +25,6 @@ class QuestionController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-
     public function store(Request $request)
     {
         // dd($request->all());
@@ -38,7 +37,6 @@ class QuestionController extends Controller
             'nama.max' => 'Nama maksimal 10 karakter.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'pertanyaan.required' => 'Pertanyaan wajib diisi.',
             'pertanyaan.max' => 'Pertanyaan maksimal 300 karakter.',
             'pertanyaan.min' => 'Pertanyaan minimal 8 karakter.',
         ]);
@@ -47,10 +45,10 @@ class QuestionController extends Controller
         $data['email'] = $request->input('email');
         $data['pertanyaan'] = $request->input('pertanyaan');
 
-      //  return view('home-question-respon', $data);
-           return redirect()->route ('question.index')->with('info', 'data berhasil terkirim');
-      }
+       // return view('home-question-respon', $data);
+       return redirect()->route('question.index')->with('info', 'data berhasil terkirim');
 
+    }
     /**
      * Display the specified resource.
      */

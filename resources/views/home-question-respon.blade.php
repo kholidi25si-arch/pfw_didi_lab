@@ -37,14 +37,14 @@
             font-size: 1.1rem;
             margin-top: 20px;
             color: #333;
-            background-color: #f8f9fa;
-            border-left: 5px solid #3E97FF;
+            background-color: #faf9f8;
+            border-left: 5px solid #3eff48;
             padding: 15px 20px;
             border-radius: 6px;
         }
 
         .btn-primary {
-            background-color: #3E97FF;
+            background-color: #5eff3e;
             border: none;
         }
     </style>
@@ -56,7 +56,7 @@
     <div class="alert alert-info">
         {!! session('info') !!}
     </div>
-     @endif
+@endif
         <h2>Terima Kasih, BUDI! 🎉</h2>
         <p class="lead">Pertanyaan Anda telah berhasil dikirim.</p>
 
