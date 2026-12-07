@@ -70,6 +70,7 @@
             <div class="d-grid">
                 <button type="submit" class="btn btn-gray-800">Masuk</button>
             </div>
+            <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100"> Login with Google </a>
         </form>
     </div>
 @endsection
